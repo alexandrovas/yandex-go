@@ -1,0 +1,22 @@
+edition = "2023";
+
+package user.project.mypb.account;
+
+option go_package = "github.com/user/project/mypb/account";
+
+message Account {
+  message Info {
+    int32  id = 1;
+    string name = 2;
+  }
+  Info info = 1;
+
+  enum Status {
+    UNSPECIFIED = 0;
+    PENDING = 1;
+    ACTIVE = 2;
+    SUSPENDED = 3;
+    CLOSED = 4;
+  }
+  Status status = 2;
+}

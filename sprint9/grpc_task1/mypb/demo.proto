@@ -1,0 +1,22 @@
+edition = "2023";
+
+package user.project.mypb;
+
+option go_package = "github.com/user/project/mypb";
+
+message ListAccountsRequest {
+  string filter = 1;    // фильтр пользовательских аккаунтов
+  int32  page  = 2;     // номер страницы
+  int32  limit = 3;     // количество записей
+}
+
+import "account/account.proto";
+
+message ListAccountsResponse {
+  repeated user.project.mypb.account.Account accounts = 1;
+  int32    count = 2;
+}
+
+service AccountService {
+  rpc ListAccounts(ListAccountsRequest) returns (ListAccountsResponse);
+}
